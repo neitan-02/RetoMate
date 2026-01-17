@@ -181,7 +181,7 @@ const AchievementsScreen = () => {
   if (loading) {
     return (
       <LinearGradient 
-        colors={colors.background}
+        colors={[colors.primary, colors.secondary]}
         style={[styles.container, styles.centered]}
       >
         <MaterialCommunityIcons name="trophy-award" size={isSmallPhone ? 50 : 60} color={colors.primary} />
@@ -197,7 +197,7 @@ const AchievementsScreen = () => {
 
   return (
     <LinearGradient 
-      colors={colors.background}
+      colors={[colors.primary, colors.secondary]}
       style={styles.container}
     >
       <ScrollView 
@@ -309,16 +309,18 @@ const AchievementsScreen = () => {
               </LinearGradient>
             ) : (
               logros.map((achievement: Logro, index: number) => (
-                <LinearGradient
-                  key={achievement._id || `logro-${index}`}
-                  colors={achievement.desbloqueado ? 
-                    getUnlockedGradientColors(index) : 
-                    getLockedGradientColors(index)
-                  }
-                  style={styles.achievementCard}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                >
+                    <LinearGradient
+                    key={achievement._id || `logro-${index}`}
+                    colors={
+                      (achievement.desbloqueado 
+                        ? getUnlockedGradientColors(index) 
+                        : getLockedGradientColors(index)
+                      ) as [string, string, ...string[]]  
+                    }
+                    style={styles.achievementCard}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    >
                   <View style={styles.cardHeader}>
                     <View style={styles.textContainer}>
                       <View style={styles.titleContainer}>
