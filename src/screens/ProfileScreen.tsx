@@ -76,7 +76,7 @@ const ProfileScreen = () => {
   );
 
   return (
-    <LinearGradient colors={colors.background} style={styles.container}>
+    <LinearGradient colors={[colors.primary, colors.secondary]} style={styles.container}>
       <FlatList
         data={[]}
         keyExtractor={() => "empty"}
