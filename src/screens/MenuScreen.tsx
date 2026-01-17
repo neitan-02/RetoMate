@@ -58,7 +58,7 @@ const MenuScreen = () => {
 
   return (
     <LinearGradient 
-      colors={colors.background}
+      colors={[colors.primary, colors.secondary]}
       style={globalStyles.container}
     >
       <View style={{ flex: 1 }}>
@@ -73,10 +73,10 @@ const MenuScreen = () => {
           onLogout={handleLogout}
         />
 
-        {/* Scroll Menu - SOLUCIÓN DEFINITIVA */}
+        {/* Scroll Menu */}
         <ScrollView 
           ref={scrollViewRef}
-          style={{ flex: 1 }} // SOLO ESTO CAMBIÉ - QUITÉ globalStyles.scrollContainer
+          style={{ flex: 1 }}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={globalStyles.scrollContent}
           // onScroll={handleScroll} // QUITADO
